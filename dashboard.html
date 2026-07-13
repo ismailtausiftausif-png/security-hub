@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ismail IoT Dynamics | Command Center</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-teal: #0d9488;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Company Header Banner */
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 30px;
+            border-bottom: 3px solid var(--accent-teal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-title span {
+            color: var(--accent-teal);
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Mock Web Browser Address Bar Area */
+        .browser-bar {
+            background-color: #1e293b;
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #eab308; }
+        .dot-green { background-color: #22c55e; }
+
+        .address-field {
+            background-color: var(--bg-dark);
+            color: var(--text-muted);
+            flex-grow: 1;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            border: 1px solid #475569;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Split Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard-container {
+                flex-direction: row;
+            }
+        }
+
+        /* Left Side: Professional Profile & Mission */
+        .profile-sidebar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-box {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-teal);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .profile-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .pillar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pillar-item strong {
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .pillar-item p {
+            font-size: 13.5px;
+            margin-top: 2px;
+        }
+
+        /* Right Side: Command Center Gateways */
+        .command-center {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-teal);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--accent-teal);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #0f766e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Block -->
+    <header>
+        <div class="header-brand">
+            <img src="https://postimg.cc" alt="Logo" class="logo-icon">
+            <div>
+                <div class="brand-title">ISMAIL <span>IOT DYNAMICS</span></div>
+                <div class="tagline">Smart Perimeter Intelligence Control Panel</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Navigation Bar -->
+    <div class="browser-bar">
+        <div class="nav-dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+        </div>
+        <div class="address-field">https://vercel.app</div>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <div class="dashboard-container">
+        
+        <!-- LEFT COLUMN: Corporate Framework Profile -->
+        <aside class="profile-sidebar">
+            
+            <div class="profile-box">
+                <div class="section-header">Corporate Profile</div>
+                <p>Ismail IoT Dynamics is a cutting-edge technology and engineering firm specializing in localized Internet of Things (IoT) hardware infrastructure. We bridge the gap between physical sensors and cloud networks to deliver robust autonomous automation solutions.</p>
+            </div>
+
+            <div class="profile-box">
+                <div class="section-header">Mission Statement</div>
+                <p>To design accessible, high-efficiency, and intelligent security frameworks that empower operations through real-time telemetry, remote cloud control overrides, and automated ambient environmental awareness.</p>
+            </div>
+
+            <div class="profile-box">
+                <div class="section-header">Technological Pillars</div>
+                <ul class="pillar-list">
+                    <li class="pillar-item">
+                        <strong>Cyber-Physical Architectures</strong>
+                        <p>Fabricating responsive, localized automation hardware networks utilizing high-performance 32-bit ESP32 systems.</p>
+                    </li>
+                    <li class="pillar-item">
+                        <strong>Cloud Sync Optimization</strong>
+                        <p>Integrating physical edge devices directly into data layers via Blynk IoT servers for real-time remote commands.</p>
+                    </li>
+                    <li class="pillar-item">
+                        <strong>Perimeter Matrix Shields</strong>
+                        <p>Deploying long-range, day-and-night adaptive physical tripwires engineered exclusively for wide outdoor residential or commercial roofing assets.</p>
+                    </li>
+                </ul>
+            </div>
+
+        </aside>
+
+        <!-- RIGHT COLUMN: Interactive Control Links -->
+        <main class="command-center">
+            
+            <div class="section-header" style="margin-bottom: 0;">Interactive Command Gateways</div>
+
+            <!-- NEW CARD: Company Products Gateway -->
+            <div class="card" style="border-left: 4px solid var(--accent-teal);">
+                <div class="card-title">🛡️ Hardware Security Products</div>
+                <p class="card-desc">Explore the signature Ismail IoT Dynamics catalog. View active specifications for the flagship automated laser tripwire, LDR light matrix sensors, and heavy-duty 5V switching relay shields.</p>
+                <a href="#product-specifications" class="btn">View Systems & Products</a>
+            </div>
+
+            <!-- Link 1: Blynk Console Gateway -->
+            <div class="card">
+                <div class="card-title">🌐 Cloud Platform Console</div>
+                <p class="card-desc">Launch your operational cloud dashboard workspace. Track active system triggers, view running event charts, and toggle your automated security matrices from anywhere in the world.</p>
+                <a href="https://blynk.cloud" target="_blank" class="btn">Launch Blynk Web Panel</a>
+            </div>
+
+            <!-- Link 2: Hardware Reference Mapping -->
+            <div class="card">
+              
+<!-- START OF PRODUCT SPECIFICATION BLOCK -->
+<div id="product-specifications" class="card" style="margin-top: 25px; border-top: 4px solid var(--accent-teal);">
+    <div class="card-title">🛡️ Product Specification Sheet</div>
+    <p class="card-desc" style="color: var(--text-main); font-weight: 600; margin-bottom: 15px;">
+        Model: Roof Guard Perimeter Matrix v1.0
+    </p>
+    <div style="font-size: 14px; color: var(--text-muted); line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
+        <p>• <strong>Laser Array:</strong> KY-008 650nm Red Dot Diode (5mW) paired with a high-accuracy photodiode sensor terminal.</p>
+        <p>• <strong>Maximum Range:</strong> 9.14 Meters (30 Feet) of continuous, stable outdoor beam tracking.</p>
+        <p>• <strong>Core Processor:</strong> 32-Bit Dual-Core ESP32 NodeMCU with integrated Wi-Fi antenna arrays.</p>
+        <p>• <strong>Automation Sensor:</strong> Active Ambient Light Resistor (LDR) matrix for automated night arming sequences.</p>
+        <p>• <strong>Output Actuator:</strong> 5V Low-Level Trigger Mechanical Relay for driving physical sirens or spotlights.</p>
+    </div>
+</div>
+<!-- END OF PRODUCT SPECIFICATION BLOCK -->
+<!-- START OF INTERACTIVE REGISTRATION SYSTEM -->
+<div id="company-login" class="card" style="margin-top: 25px; border-top: 4px solid var(--accent-teal);">
+    
+    <!-- State 1: Registration Form Box -->
+    <div id="registration-form-box">
+        <div class="card-title">👤 Create Client Account</div>
+        <p class="card-desc">Register your administrative profile to access your localized Ismail IoT Dynamics hardware ecosystem.</p>
+        
+        <form onsubmit="handleRegistration(event)" style="display: flex; flex-direction: column; gap: 15px;">
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Your Name</label>
+                <input id="reg-name" type="text" placeholder="e.g. khaia khan" required style="background-color: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 14px; outline: none;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Email Address</label>
+                <input id="reg-email" type="email" placeholder="name@example.com" required style="background-color: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 14px; outline: none;">
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+                <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Create Password</label>
+                <input type="password" placeholder="••••••••" required style="background-color: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 14px; outline: none;">
+            </div>
+            
+            <button type="submit" class="btn" style="margin-top: 5px; cursor: pointer; border: none;">Register Profile</button>
+        </form>
+    </div>
+
+    <!-- State 2: Personalized Welcome Box (Hidden by Default until click) -->
+    <div id="welcome-message-box" style="display: none; text-align: center; padding: 15px 0;">
+        <div style="font-size: 40px; margin-bottom: 15px;">👋</div>
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">
+            Welcome, <span id="user-display-name" style="color: var(--accent-teal);">User</span>!
+        </h2>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5; margin-bottom: 20px;">
+            Account verified under: <span id="user-display-email" style="color: var(--text-main); font-family: monospace;">email</span>
+        </p>
+        <div style="display: inline-flex; align-items: center; gap: 8px; background-color: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;">
+            ● Node Terminal Securely Paired
+        </div>
+    </div>
+
+</div>
+
+<!-- JavaScript Logic to Handle the Screen Swap -->
+<script>
+function handleRegistration(event) {
+    // 1. Block the page from reloading normally
+    event.preventDefault();
+    
+    // 2. Extract values typed into the input fields
+    const clientName = document.getElementById('reg-name').value;
+    const clientEmail = document.getElementById('reg-email').value;
+    
+    // 3. Inject the text into our welcome card placeholders
+    document.getElementById('user-display-name').innerText = clientName;
+    document.getElementById('user-display-email').innerText = clientEmail;
+    
+    // 4. Hide the input form, and slide open the Welcome view!
+    document.getElementById('registration-form-box').style.display = 'none';
+    document.getElementById('welcome-message-box').style.display = 'block';
+}
+</script>
+<!-- END OF INTERACTIVE REGISTRATION SYSTEM -->
+
+
